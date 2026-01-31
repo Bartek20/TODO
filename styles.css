@@ -1,0 +1,98 @@
+body {
+    font-family: Montserrat, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+body {
+    background-color: #fafafa;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+}
+header, footer, aside {
+    background-color: #ececec;
+    --bs-border-color: #b3b3b3;
+}
+aside {
+    --bs-offcanvas-width: 250px !important;
+    &.show {
+        --bs-border-color: transparent;
+    }
+}
+.logo {
+    height: 32px;
+    width: auto;
+}
+.header-nav a {
+    padding: .25rem .5rem;
+    position: relative;
+    outline: none;
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: rgb(0, 38, 255);
+        transition: transform .15s;
+        transform: scaleX(0);
+    }
+    &:hover::before, &:focus-visible::before {
+        transform: scaleX(1);
+    }
+}
+@media (max-width: 418px) {
+    .header-nav {
+        margin-inline: auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .header-nav a::before {
+        transition: none;
+    }
+}
+
+main {
+    grid-template-columns: 200px 1fr;
+}
+aside a:hover {
+    background-color: #d6d6d6;
+}
+
+#addToDo form {
+    max-width: 500px;
+}
+section {
+    .btn {
+        width: 90px;
+    }
+
+    ul {
+        list-style: none;
+        max-width: 500px;
+    }
+
+    .note {
+        display: none;
+        &:last-child {
+            display: block;
+        }
+    }
+}
+
+/* Mobile: slide-over aside */
+@media (max-width: 767.98px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    /* Let Bootstrap's offcanvas control the panel on small screens */
+    #asideToggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        font-size: 2rem;
+        border: none;
+    }
+}

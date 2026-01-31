@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAI | 103365</title>
+    <link rel="shortcut icon" href="/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body class="min-vh-100 d-grid">
+    <header class="d-flex justify-content-between align-items-center p-3 gap-3 sticky-top border-bottom">
+        <nav class="navbar w-100 p-0">
+            <div class="container-fluid justify-content-between align-items-center row-gap-1">
+                <div class="d-flex align-items-center">
+                    <button id="asideToggle" class="btn btn-outline-secondary d-md-none me-2" data-bs-toggle="offcanvas" data-bs-target="#appAside" aria-controls="appAside" aria-label="Otwórz menu">☰</button>
+                    <a href="/" class="navbar-brand text-decoration-none d-flex gap-2 align-items-center fs-4 fw-normal text-dark">
+                        <img class="logo" src="/logo.png" alt="Logo" height="32" width="40">
+                        <span>TODO</span>
+                    </a>
+                </div>
+                <div class="header-nav navbar-nav flex-row flex-wrap justify-content-center gap-1">
+                    <a class="text-decoration-none px-2 py-1 text-dark" href="#">Strona Główna</a>
+                    <a class="text-decoration-none px-2 py-1 text-dark" href="https://github.com/Bartek20/TODO" target="_blank" rel="noopener noreferrer">Github</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="d-grid">
+        <aside class="offcanvas-md offcanvas-start" id="appAside" aria-label="Menu aplikacji">
+            <div class="offcanvas-header">
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" data-bs-target="#appAside" aria-label="Zamknij menu"></button>
+            </div>
+            <div class="offcanvas-body p-3 border-end h-100">
+                <ul class="nav align-content-start">
+                    <li class="nav-item w-100" data-bs-dismiss="offcanvas" data-bs-target="#appAside">
+                        <a class="nav-link px-3 py-2 rounded-1" href="#newToDo">Dodaj zadanie</a>
+                    </li>
+                    <li class="nav-item w-100" data-bs-dismiss="offcanvas" data-bs-target="#appAside">
+                        <a class="nav-link px-3 py-2 rounded-1" href="#waitingToDo">Wszystkie</a>
+                    </li>
+                    <li class="nav-item w-100" data-bs-dismiss="offcanvas" data-bs-target="#appAside">
+                        <a class="nav-link px-3 py-2 rounded-1" href="#waitingToDo">Nieukończone</a>
+                    </li>
+                    <li class="nav-item w-100" data-bs-dismiss="offcanvas" data-bs-target="#appAside">
+                        <a class="nav-link px-3 py-2 rounded-1" href="#doneToDo">Ukończone</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+        <div class="py-3 container">
+            <noscript>
+                <section class="mb-3 text-center text-danger">
+                    <p class="m-0 lh-sm">Twoja przeglądarka nie wspiera javascript lub jest on zablokowany.</p>
+                    <p class="m-0 lh-sm">Funkcjonalność aplikacji jest ograniczona.</p>
+                    <a class="text-danger link-offset-1" href="https://enablejavascript.net/">Zobacz jak włączyć javascript.</a>
+                </section>
+            </noscript>
+            <section id="addToDo" class="mb-3">
+                <h2 class="h4">Dodaj zadanie</h2>
+                <form method="POST">
+                    <div class="input-group has-validation">
+                        <input class="form-control" id="newToDo" type="text" name="newToDo" placeholder="Wykonać zadania z listy">
+                        <button class="btn btn-outline-primary" type="submit" name="action" value="create">Dodaj</button>
+                        <div id="feedback" class="invalid-feedback"></div>
+                    </div>
+                </form>
+            </section>
+            <section id="waitingToDo" class="mb-3">
+                <h2 class="h4">Zadania do zrobienia</h2>
+                <ul class="d-flex flex-column gap-2 ps-0">
+                    <li class="note">Brak zadań do zrobienia</li>
+                </ul>
+            </section>
+            <section id="doneToDo">
+                <h2 class="h4">Zrobione zadania</h2>
+                <ul class="d-flex flex-column gap-2 ps-0">
+                    <li class="note">Brak ukończonych zadań</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <footer class="text-center px-4 py-3 fs-6 fw-bold border-top">Bartłomiej Radoń 103365</footer>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
