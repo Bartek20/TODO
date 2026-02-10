@@ -3,7 +3,7 @@ body {
 }
 body {
     background-color: #fafafa;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     position: relative;
 }
 header, footer, aside {
@@ -14,6 +14,9 @@ aside {
     --bs-offcanvas-width: 250px !important;
     &.show {
         --bs-border-color: transparent;
+    }
+    &:target {
+        visibility: visible;
     }
 }
 .logo {
@@ -39,9 +42,12 @@ aside {
         transform: scaleX(1);
     }
 }
-@media (max-width: 418px) {
-    .header-nav {
-        margin-inline: auto;
+@media (max-width: 500px) {
+    header .container-fluid {
+        flex-direction: column;
+        > .d-flex {
+            margin-right: auto;
+        }
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -50,9 +56,16 @@ aside {
     }
 }
 
-main {
-    grid-template-columns: 200px 1fr;
+.sidebar-container {
+    grid-template-columns: 1fr;
+    &.has-aside {
+        grid-template-columns: 200px 1fr;
+    }
+    > div {
+        grid-template-rows: 1fr auto;
+    }
 }
+
 aside a:hover {
     background-color: #d6d6d6;
 }
@@ -60,9 +73,25 @@ aside a:hover {
 #addToDo form {
     max-width: 500px;
 }
+#doneToDo .todo .input-group-text {
+    text-decoration: line-through;
+    color: #6c757d;
+}
 section {
-    .btn {
-        width: 90px;
+    i {
+        line-height: 1;
+    }
+    .edit, .action, .remove {
+        width: 42px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        i {
+            display: block;
+            font-size: 1.125rem;
+            margin: -0.125rem;
+        }
     }
 
     ul {
@@ -78,13 +107,10 @@ section {
     }
 }
 
-/* Mobile: slide-over aside */
 @media (max-width: 767.98px) {
-    main {
+    .sidebar-container.has-aside {
         grid-template-columns: 1fr;
     }
-
-    /* Let Bootstrap's offcanvas control the panel on small screens */
     #asideToggle {
         display: inline-flex;
         align-items: center;
@@ -95,4 +121,8 @@ section {
         font-size: 2rem;
         border: none;
     }
+}
+
+#editError:empty {
+    display: none;
 }
