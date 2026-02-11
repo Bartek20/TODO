@@ -25,6 +25,11 @@ function register_user($username, $password) {
     return ['success' => true];
 }
 
+if ($user) {
+    header('Location: /');
+    exit;
+}
+
 $isError = false;
 $errorMsg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

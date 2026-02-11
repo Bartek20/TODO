@@ -17,6 +17,11 @@ function auth($username, $password) {
     return true;
 }
 
+if ($user) {
+    header('Location: /');
+    exit;
+}
+
 $isError = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $login = $_POST['username'] ?? '';

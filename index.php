@@ -1,12 +1,22 @@
 <?php
 
+set_error_handler(function ($errno, $errstr, $errfile, $errline) {
+    require_once __DIR__ . '/views/error.php';
+    renderError($errstr);
+    exit;
+}, E_ALL);
+
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/views/base.php';
 
 session_start();
 
 $db = new Database();
-$db->connect();
+try {
+    $db->connect();
+} catch (\Throwable $th) {
+    trigger_error('DB_CONNECT');
+}
 
 function getAuthorizedUser() {
     global $db;
@@ -20,7 +30,11 @@ function getAuthorizedUser() {
 }
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$user = getAuthorizedUser();
+try {
+    $user = getAuthorizedUser();
+} catch (\Throwable $th) {
+    trigger_error('USER_FETCH');
+}
 
 $VIEWS = [
     '/' => $user ? 'todos' : 'nouser',
@@ -39,10 +53,14 @@ if (!array_key_exists($path, $VIEWS)) {
 
 // Render
 $view = $VIEWS[$path];
-require_once './views/' . $view . '.php';
 
-$className = ucfirst($view) . 'View';
-$view = new $className();
+try {
+    require_once './views/' . $view . '.php';
+    $className = ucfirst($view) . 'View';
+    $view = new $className();
+} catch (\Throwable $th) {
+    trigger_error('VIEW_LOAD');
+}
 
 ?>
 
@@ -86,7 +104,7 @@ $view = new $className();
                                     <span><?php echo htmlspecialchars($user['username']); ?></span>
                                 </div>
                             <?php else: ?>
-                                Zalogij się
+                                Zaloguj się
                             <?php endif; ?>
                         </a>
                     <?php endif; ?>
@@ -107,7 +125,7 @@ $view = new $className();
                     <a href="#asideToggle" class="btn-close text-reset" data-bs-dismiss="offcanvas" data-bs-target="#appAside" aria-label="Zamknij menu"></a>
                 </div>
                 <div class="offcanvas-body p-3 border-end h-100">
-                    <?php if ($view->hasSidebar) $view->sidebar(); ?>
+                    <?php $view->sidebar(); ?>
                 </div>
             </aside>
         <?php endif; ?>
